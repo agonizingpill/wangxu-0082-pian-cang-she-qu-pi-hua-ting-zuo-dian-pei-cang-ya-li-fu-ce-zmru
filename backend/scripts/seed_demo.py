@@ -7,6 +7,7 @@ from psycopg import sql
 from core.bootstrap import migrate
 from core.db import transaction
 from core.passwords import encode_password
+from domain import line_switch
 from domain.seed import seed
 
 
@@ -22,6 +23,7 @@ def demo():
                     (role, encode_password(password), role),
                 )
         seed(conn)
+        line_switch.install_blind_scenario(conn)
         tables = conn.execute(
             "SELECT tablename FROM pg_tables WHERE schemaname='public' ORDER BY tablename"
         ).fetchall()
